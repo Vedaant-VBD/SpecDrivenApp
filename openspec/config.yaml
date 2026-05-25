@@ -1,0 +1,38 @@
+schema: spec-driven
+
+# Project context (optional)
+# This is shown to AI when creating artifacts.
+# Add your tech stack, conventions, style guides, domain knowledge, etc.
+# Example:
+#   context: |
+#     Tech stack: TypeScript, React, Node.js
+#     We use conventional commits
+#     Domain: e-commerce platform
+
+context: |
+	Tech stack: React, Vite, TypeScript
+	App name: StudyFlow
+	Domain: student to-do / study task tracking
+	Build command: npm run build
+	Persistence: browser localStorage only
+	UI: no external UI libraries
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+rules:
+	proposal:
+		- Keep the proposal focused on user-visible behavior, not implementation details.
+	specs:
+		- Write testable requirements with SHALL or MUST language.
+		- Include at least one scenario for every requirement.
+	design:
+		- Explain architecture decisions and trade-offs, not line-by-line code.
+	tasks:
+		- Keep tasks small, ordered by dependency, and verifiable.
