@@ -69,7 +69,14 @@ export default function App() {
         const matchesPriority = priorityFilter === 'All' || task.priority === priorityFilter;
         return matchesSearch && matchesStatus && matchesPriority;
       })
-      .sort((left, right) => Number(new Date(left.dueDate)) - Number(new Date(right.dueDate)));
+      .sort((a, b) => {
+        // always push tasks with status 'Done' to the bottom
+        if (a.status === 'Done' && b.status !== 'Done') return 1;
+        if (a.status !== 'Done' && b.status === 'Done') return -1;
+
+        // otherwise sort by due date (earlier first)
+        return Number(new Date(a.dueDate)) - Number(new Date(b.dueDate));
+      });
   }, [priorityFilter, search, statusFilter, tasks]);
 
   const stats = useMemo(() => {
@@ -297,8 +304,10 @@ function TaskCard({
     day: 'numeric',
   }).format(new Date(task.dueDate));
 
+  const doneClass = task.status === 'Done' ? 'task-card--done-state' : '';
+
   return (
-    <article className={`task-card task-card--${task.priority.toLowerCase()}`}>
+    <article className={`task-card ${doneClass} task-card--${task.priority.toLowerCase()}`}>
       <div className="task-card__top">
         <div>
           <p className="task-meta">
